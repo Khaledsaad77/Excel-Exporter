@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>تصدير الجداول</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        overflow: hidden;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 30px;
+        width: 360px;
+        max-width: 90%;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        color: #fff;
+        transform: scale(0.9);
+        opacity: 0;
+        animation: popIn 0.6s ease forwards;
+      }
+      @keyframes popIn {
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .card h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: #ffeb3b;
+      }
+      .card p {
+        font-size: 15px;
+        color: #eee;
+      }
+      .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: linear-gradient(45deg, #ff512f, #dd2476);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      }
+      .status {
+        font-size: 15px;
+        margin-top: 15px;
+        font-weight: 500;
+        color: #ffeb3b;
+      }
+      .sponsor {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #ddd;
+        font-weight: 600;
+      }
+      .toast {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        color: #ffeb3b;
+        padding: 20px 28px;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        z-index: 9999;
+        text-align: center;
+        max-width: 80%;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>📥 Excel تصدير الجداول إلى</h2>
+      <p>اختر الجدول الذي تريد تصديره من الصفحة الحالية.</p>
+      <button class="btn" id="exportBtn">ابدأ التصدير</button>
+      <div class="status" id="statusMsg"></div>
+      <div class="sponsor">🔹 تحت رعاية الأستاذ محمد سعد</div>
+    </div>
+
+    <div id="toast" class="toast">✅ تم التصدير بنجاح!</div>
+
+    <!-- ربط ملف الجافاسكربت الخارجي -->
+    <script src="popup.js"></script>
+  </body>
+</html>
